@@ -18,7 +18,7 @@
   withMakoFg ? clangStdenv.hostPlatform.isx86_64,
 }:
 let
-  tag = "render-v5.0.0";
+  tag = "render-v5.5.0";
   librariesOpenedByName = [
     libx11
     libxcb
@@ -43,7 +43,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     owner = "eugeniosegala";
     repo = "MAKO";
     inherit tag;
-    hash = "sha256-4VBLzrsRZ/h1rsBW1xDL7bxBDC9BJSi0W57c+hWTHIw=";
+    hash = "sha256-dMQBmCTVayNeq3ecXwtkKJb53Ns9ps8GLbFy+gOJnUI=";
   };
 
   nativeBuildInputs = [

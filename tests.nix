@@ -19,7 +19,13 @@ let
     [ -f "''${drivers[0]}" ] || { echo "mesa ships no lavapipe driver manifest, so nothing here can open a Vulkan device"; exit 1; }
     export VK_DRIVER_FILES="''${drivers[0]}"
   '';
-  librariesOnlyProbedWhenAlreadyLoaded = [ "librenderdoc.so" ];
+  librariesNotRequiredInRunpath = [
+    # MAKO only checks whether these are already loaded.
+    "librenderdoc.so"
+    "libvkbasalt.so"
+    # NVML must come from the game's NVIDIA driver environment.
+    "libnvidia-ml.so.1"
+  ];
   librariesTheHostOpensByName = [ "libvulkan.so.1" ];
   sourcesThatNameLibraries = map (part: "${mako-renderer.src}/engine/${part}") [
     "mako-backend/src"
@@ -116,7 +122,7 @@ in
           runpath=$(patchelf --print-rpath "${mako-renderer}/$binary")
           IFS=: read -ra directories <<<"$runpath:${mako-renderer}/lib"
           for library in $named; do
-            case " ${toString librariesOnlyProbedWhenAlreadyLoaded} " in
+            case " ${toString librariesNotRequiredInRunpath} " in
               *" $library "*) continue ;;
             esac
             found=

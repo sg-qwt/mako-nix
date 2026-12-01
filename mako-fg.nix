@@ -4,7 +4,7 @@
   runCommand,
 }:
 let
-  version = "1.24";
+  version = "1.30";
   release = fetchgit {
     url = "https://huggingface.co/eugeniosegala/MAKO-FG";
     tag = "V${version}";
@@ -13,7 +13,7 @@ let
       "model"
       "runtime/x64/bin"
     ];
-    hash = "sha256-nph/eHggOt7SVAZzOquBrzfx4a14aSEF+wEJ/dbVdk0=";
+    hash = "sha256-/mQgrINdG/Bf8wfkg+qdeZ0+DSuPkOTz0NX/K5RUU1Q=";
   };
 in
 runCommand "mako-fg-releases-${version}"
